@@ -1,3 +1,10 @@
+# Validation status — version 2.0.6
+
+- GitHub CI covers Rust formatting, tests, and Clippy, plus the property inspector and Homebridge API/package contracts. GitHub also runs CodeQL, Dependency Review on the pull request, and Cargo Audit.
+- The release workflow builds x86_64 and aarch64 Linux binaries with locked dependencies. Before publication it checks the executable architectures, plugin version, archive contents, and release checksums.
+
+## Previous release validation
+
 # Validation status — version 2.0.5
 
 ## Local checks — 20 October 2026

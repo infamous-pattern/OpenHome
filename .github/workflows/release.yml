@@ -75,7 +75,7 @@ jobs:
       - name: Build release binary
         env:
           CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER: aarch64-linux-gnu-gcc
-        run: cargo build --release --target '${{ matrix.target }}'
+        run: cargo build --locked --release --target '${{ matrix.target }}'
 
       - name: Verify binary
         run: |
@@ -173,6 +173,36 @@ jobs:
             cd release-assets
             sha256sum * > SHA256SUMS
           )
+
+      - name: Verify release assets before publication
+        shell: bash
+        working-directory: release-assets
+        env:
+          RELEASE_TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          version="${RELEASE_TAG#v}"
+          sha256sum --check --strict SHA256SUMS
+          unpacked="$(mktemp -d)"
+          trap 'rm -rf -- "${unpacked}"' EXIT
+          unzip -q "openhomeb-${version}-linux-universal.streamDeckPlugin" -d "${unpacked}"
+          plugin_dir="${unpacked}/${PLUGIN_ID}.sdPlugin"
+          manifest="${plugin_dir}/manifest.json"
+          cmp ../assets/manifest.json "${manifest}"
+          jq -e --arg version "${version}" '.Version == $version' "${manifest}" > /dev/null
+
+          declare -A machines=(
+            [x86_64-unknown-linux-gnu]='Advanced Micro Devices X86-64'
+            [aarch64-unknown-linux-gnu]='AArch64'
+          )
+          for target in "${!machines[@]}"; do
+            binary="${BINARY_NAME}-${version}-${target}"
+            header="$(LC_ALL=C readelf --file-header "${binary}")"
+            grep -E 'Class: +ELF64$' <<< "${header}"
+            grep -F "${machines[${target}]}" <<< "${header}"
+            code_path="$(jq -er --arg target "${target}" '.CodePaths[$target]' "${manifest}")"
+            test -x "${plugin_dir}/${code_path}"
+            cmp "${binary}" "${plugin_dir}/${code_path}"
+          done
 
       - uses: actions/upload-artifact@v7
         with:

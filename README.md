@@ -2,7 +2,7 @@
 
 A Linux-native OpenDeck/OpenAction plugin for discovering and controlling accessories exposed by Homebridge Config UI.
 
-**Current version: 2.0.5**
+**Current version: 2.0.6**
 
 ![OpenHomeB overview](docs/screenshots/overview.png)
 
@@ -16,6 +16,8 @@ A Linux-native OpenDeck/OpenAction plugin for discovering and controlling access
 ![OpenHomeB Brightness action](docs/screenshots/brightness-action.png)
 
 </details>
+
+Version 2.0.6 updates several dependencies with security fixes, brings Tokio to 1.54.2, and reduces the identifiers recorded in Switch and Adjust State logs. See the [release notes](RELEASE_NOTES_2.0.6.md) for upgrade details.
 
 Version 2.0.5 includes maintenance updates to tokio 1.53.3 and serde_json 1.0.154.
 
