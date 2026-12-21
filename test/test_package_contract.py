@@ -24,7 +24,7 @@ class PackageContractTests(unittest.TestCase):
         self.assertEqual(manifest["Name"], "OpenHomeB")
         self.assertEqual(manifest["Category"], "OpenHomeB")
         self.assertEqual(manifest["Author"], "Infamous Pattern")
-        self.assertEqual(manifest["Version"], "2.0.5")
+        self.assertEqual(manifest["Version"], "2.0.6")
         self.assertEqual(manifest["OS"], [{"Platform": "linux"}])
         self.assertIn("x86_64-unknown-linux-gnu", manifest["CodePaths"])
         self.assertIn("aarch64-unknown-linux-gnu", manifest["CodePaths"])
@@ -183,16 +183,16 @@ class PackageContractTests(unittest.TestCase):
         self.assertIn("function characteristicKey", inspector)
         self.assertIn("characteristicUuid", inspector)
 
-    def test_version_2_0_5_is_consistent_across_release_metadata(self):
+    def test_version_2_0_6_is_consistent_across_release_metadata(self):
         cargo = (ROOT / "Cargo.toml").read_text()
         manifest = json.loads((ROOT / "assets" / "manifest.json").read_text())
         homebridge = (ROOT / "src" / "homebridge.rs").read_text()
         release_workflow = (ROOT / ".github" / "workflows" / "release.yml").read_text()
 
-        self.assertIn('version = "2.0.5"', cargo)
-        self.assertEqual(manifest["Version"], "2.0.5")
-        self.assertIn('OpenHomeB/2.0.5', homebridge)
-        self.assertTrue((ROOT / "RELEASE_NOTES_2.0.5.md").is_file())
+        self.assertIn('version = "2.0.6"', cargo)
+        self.assertEqual(manifest["Version"], "2.0.6")
+        self.assertIn('OpenHomeB/2.0.6', homebridge)
+        self.assertTrue((ROOT / "RELEASE_NOTES_2.0.6.md").is_file())
         self.assertNotIn("RELEASE_NOTES_2.0.0.md", release_workflow)
         self.assertIn('RELEASE_NOTES_${version}.md', release_workflow)
 

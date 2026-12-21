@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.6 — 2026-12-21
+
+- Update rustls-webpki, Quinn, url, and serde_json to versions with security fixes.
+- Update Tokio to 1.54.2, anyhow to 1.0.105, and log to 0.4.35.
+- Omit Homebridge service IDs and characteristic UUIDs from Switch and Adjust State diagnostics.
+- Verify both Linux binaries, the universal plugin, and release checksums before publishing.
+
 ## 2.0.5 — 2026-10-20
 
 - Update tokio from 1.53.2 to 1.53.3.
